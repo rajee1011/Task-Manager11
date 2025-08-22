@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task Manager Pro</title>
+  <meta name="description" content="Advanced Task Manager — animated background, glassmorphism UI, drag & drop, filters, and localStorage." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated background layers -->
+  <div class="bg">
+    <div class="bg-gradient"></div>
+    <div class="bg-noise"></div>
+    <div class="bg-blob b1"></div>
+    <div class="bg-blob b2"></div>
+    <div class="bg-blob b3"></div>
+  </div>
+
+  <header class="app-header glass">
+    <div class="brand">
+      <span class="logo">✨</span>
+      <h1>Task Manager <span class="sub">Pro</span></h1>
+    </div>
+
+    <div class="header-actions">
+      <button id="themeToggle" class="chip" aria-label="Toggle theme">🌙 Dark</button>
+      <button id="clearAll" class="chip danger" title="Clear all tasks">🗑 Clear</button>
+      <a id="exportBtn" class="chip" download="tasks.json">⬇ Export</a>
+      <label class="chip import">
+        ⬆ Import
+        <input id="importInput" type="file" accept="application/json" hidden />
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel glass">
+      <!-- Add Task -->
+      <form id="addForm" class="add-form" autocomplete="off">
+        <input id="title" name="title" placeholder="What needs to be done?" required />
+        <input id="due" name="due" type="date" />
+        <select id="priority" name="priority" aria-label="Priority">
+          <option value="normal">Normal</option>
+          <option value="high">High</option>
+          <option value="low">Low</option>
+        </select>
+        <button class="btn" type="submit">＋ Add</button>
+      </form>
+
+      <!-- Controls -->
+      <div class="controls">
+        <input id="search" placeholder="Search tasks…" />
+        <div class="control-row">
+          <select id="filterStatus" aria-label="Status">
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+          <select id="filterPriority" aria-label="Priority filter">
+            <option value="all">All priorities</option>
+            <option value="high">High</option>
+            <option value="normal">Normal</option>
+            <option value="low">Low</option>
+          </select>
+          <select id="sortBy" aria-label="Sort">
+            <option value="created-desc">Newest</option>
+            <option value="created-asc">Oldest</option>
+            <option value="due-asc">Due (Soonest)</option>
+            <option value="due-desc">Due (Latest)</option>
+            <option value="priority-desc">Priority (High→Low)</option>
+            <option value="priority-asc">Priority (Low→High)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat"><span id="countTotal">0</span> Total</div>
+        <div class="stat"><span id="countPending">0</span> Pending</div>
+        <div class="stat"><span id="countCompleted">0</span> Done</div>
+        <div class="progress-wrap" title="Completion">
+          <div class="progress" id="progress"></div>
+        </div>
+      </div>
+
+      <!-- Task List -->
+      <ul id="list" class="list" aria-live="polite"></ul>
+
+      <p class="hint">Tip: drag tasks to reorder • click title to edit • ⏎ to save • Esc to cancel</p>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="app-footer glass">
+    <small>© <span id="year"></span> Task Manager Pro — HTML • CSS • JS</small>
+    <a class="to-top" href="#" aria-label="Back to top">↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
